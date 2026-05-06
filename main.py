@@ -1,6 +1,7 @@
 import os
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 
 load_dotenv()
 
@@ -23,7 +24,7 @@ def main():
         base_url=base_url,
         api_key=API_KEY
     )
-
+    messages = []
     
     while True:
         user_message = input("\n[USER]: ").strip()
@@ -34,12 +35,26 @@ def main():
             
         if not user_message:
             continue
-            
+
+        human_message = HumanMessage(content=user_message)
+        context_messages = [*messages, human_message]  
+
+        
+        reply_parts = []
         print("\n[AI]: ", end="", flush=True)
-        for chunk in llm.stream(user_message):
-            print(chunk.content, end="", flush=True)
+        for chunk in llm.stream(context_messages):
+            if chunk.content:
+                print(chunk.content, end="", flush=True)
+                reply_parts.append(chunk.content)
+        
         print()
 
+
+        assistant_text = "".join(reply_parts)
+        assistant_message = AIMessage(content=assistant_text)
+
+        messages.append(human_message)
+        messages.append(assistant_message)
 
 if __name__ == "__main__":
     main()
