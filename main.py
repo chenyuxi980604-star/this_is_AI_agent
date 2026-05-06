@@ -18,7 +18,7 @@ def main():
     
 
     llm = ChatOpenAI(
-        model=model,
+        model=model,   
         temperature=0.5,
         base_url=base_url,
         api_key=API_KEY
@@ -28,18 +28,17 @@ def main():
     while True:
         user_message = input("\n[USER]: ").strip()
         
-        # 若使用者輸入為結束指令，印一句告別並 break 離開迴圈
         if user_message.lower() in ["exit", "quit", "bye", "結束"]:
             print("\n[AI]: 掰掰！下次見。")
             break
             
-        # 若使用者只送空白，不呼叫 API，continue 進下一輪
         if not user_message:
             continue
             
-        # 否則使用 invoke 函式帶入使用者訊息執行取得回應訊息
-        response = llm.invoke(user_message)
-        print(f"\n[AI]: {response.content}")
+        print("\n[AI]: ", end="", flush=True)
+        for chunk in llm.stream(user_message):
+            print(chunk.content, end="", flush=True)
+        print()
 
 
 if __name__ == "__main__":
