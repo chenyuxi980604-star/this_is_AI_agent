@@ -1120,7 +1120,6 @@ class Agent:
             else 0
         )
         llm = ChatOpenAI(model=os.getenv("MODEL"),
-                         base_url=os.getenv("BASE_URL"),
                          api_key=os.getenv("OPENAI_API_KEY"),
                          temperature=0.2)
         llm_tools = llm.bind_tools(TOOLS)
