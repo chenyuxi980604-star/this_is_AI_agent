@@ -148,3 +148,9 @@ cython_debug/
 # OS
 .DS_Store
 Thumbs.db
+
+# Agent Studio runtime state
+studio_shell/.agent_core_activated
+studio_shell/sessions/
+studio_shell/uploads/
+studio_shell/workspace/
