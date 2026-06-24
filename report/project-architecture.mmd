@@ -1,0 +1,29 @@
+flowchart LR
+  subgraph left [左欄網頁]
+    LP["學習歷程製作頁"]
+    FORM["主題與欄位輸入"]
+    STYLE["簡報風格選擇"]
+    IMG["圖片上傳"]
+  end
+  subgraph right [右欄 AI 助手]
+    BTN["按下生成簡報"]
+    PANEL["聊天面板"]
+    AGENT["AI 大腦"]
+  end
+  subgraph store [資料存放]
+    UPLOAD["上傳圖片"]
+    OUT["生成簡報"]
+    NOTE["學習歷程草稿"]
+  end
+  LP --> FORM
+  LP --> STYLE
+  LP --> IMG
+  FORM -->|"整理成 Agent 摘要"| BTN
+  STYLE -->|"整理成 Agent 摘要"| BTN
+  IMG -->|"整理成 Agent 摘要"| BTN
+  BTN -->|"每則問題附上左欄狀態"| PANEL
+  PANEL --> AGENT
+  AGENT -->|"依 prompt 產出 HTML 簡報"| OUT
+  IMG -->|"儲存到 uploads"| UPLOAD
+  LP -->|"讀取歷史簡報"| OUT
+  AGENT -->|"可寫入學習歷程草稿"| NOTE
